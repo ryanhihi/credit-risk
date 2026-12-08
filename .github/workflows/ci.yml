@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Batch scoring smoke test (committed model)
+        run: |
+          python -m creditrisk.batch --input examples/sample_applicants.csv --output /tmp/scored.csv
+          head -3 /tmp/scored.csv
+      - name: Drift report smoke test
+        run: python -m creditrisk.drift --current examples/sample_applicants.csv --top 5
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t creditrisk .
+      - run: docker run -d -p 8000:8000 --name api creditrisk
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && exit 0; sleep 1; done
+          docker logs api; exit 1
+      - name: Score the example applicant
+        run: |
+          curl -sf -X POST localhost:8000/score -H 'content-type: application/json' \
+            -d @examples/request.json | tee response.json
+          python -c "import json; r = json.load(open('response.json')); assert r['decision'] in ('approve', 'decline'), r"

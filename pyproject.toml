@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creditrisk"
+version = "0.1.0"
+description = "Credit default model: LightGBM vs a logistic baseline, calibrated probabilities, cost-based decisions, reason codes, a fairness audit, FastAPI serving and drift checks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+    "xlrd>=2.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+train = ["mlflow>=2.10", "shap>=0.44", "matplotlib>=3.7"]
+dev = ["pytest>=7", "httpx>=0.25"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

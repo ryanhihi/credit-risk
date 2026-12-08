@@ -1,0 +1,10 @@
+# data is downloaded, not committed (see README)
+data/raw/
+# local MLflow store
+mlruns/
+mlflow.db
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+scored*.csv

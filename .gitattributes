@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# LightGBM's parser rejects CRLF: never let git rewrite the model file
+artifacts/model/model.txt -text
+*.png binary

@@ -1,0 +1,119 @@
+{
+  "data": {
+    "n_train": 18000,
+    "n_val": 6000,
+    "n_test": 6000,
+    "default_rate": 0.2212
+  },
+  "costs": {
+    "cost_fn": 5.0,
+    "cost_fp": 1.0
+  },
+  "baseline_test": {
+    "roc_auc": 0.7457,
+    "pr_auc": 0.5043,
+    "ks": 0.391,
+    "brier": 0.1423,
+    "log_loss": 0.451,
+    "threshold": 0.14,
+    "approval_rate": 0.5505,
+    "default_rate_approved": 0.1135,
+    "defaulters_declined": 0.7174,
+    "good_declined": 0.3734,
+    "expected_cost": 0.6033,
+    "expected_cost_approve_all": 1.1058
+  },
+  "lightgbm_test": {
+    "roc_auc": 0.7793,
+    "pr_auc": 0.5423,
+    "ks": 0.4272,
+    "brier": 0.1347,
+    "log_loss": 0.432,
+    "threshold": 0.16,
+    "approval_rate": 0.5398,
+    "default_rate_approved": 0.1034,
+    "defaulters_declined": 0.7476,
+    "good_declined": 0.3786,
+    "expected_cost": 0.574,
+    "expected_cost_approve_all": 1.1058,
+    "roc_auc_uncalibrated": 0.781
+  },
+  "lightgbm_search": {
+    "trials": 30,
+    "cv_auc_best": 0.7874,
+    "best_rounds": 108,
+    "best_params": {
+      "num_leaves": 22,
+      "learning_rate": 0.0281,
+      "min_child_samples": 220,
+      "feature_fraction": 0.6361,
+      "bagging_fraction": 0.6386,
+      "lambda_l2": 4.0776
+    }
+  },
+  "top_features": [
+    {
+      "feature": "PAY_1",
+      "description": "Repayment status, latest month",
+      "mean_abs_shap": 0.2759
+    },
+    {
+      "feature": "months_late",
+      "description": "Months with a late payment (of 6)",
+      "mean_abs_shap": 0.192
+    },
+    {
+      "feature": "late_recent_3",
+      "description": "Months with a late payment (last 3)",
+      "mean_abs_shap": 0.1279
+    },
+    {
+      "feature": "max_delay",
+      "description": "Longest payment delay (months)",
+      "mean_abs_shap": 0.1028
+    },
+    {
+      "feature": "BILL_AMT1",
+      "description": "Bill amount, latest month",
+      "mean_abs_shap": 0.0841
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "description": "Credit limit",
+      "mean_abs_shap": 0.0789
+    },
+    {
+      "feature": "util_max",
+      "description": "Highest balance as a share of limit",
+      "mean_abs_shap": 0.0648
+    },
+    {
+      "feature": "PAY_AMT2",
+      "description": "Amount paid, 2 month(s) ago",
+      "mean_abs_shap": 0.0637
+    },
+    {
+      "feature": "PAY_AMT1",
+      "description": "Amount paid, latest month",
+      "mean_abs_shap": 0.0606
+    },
+    {
+      "feature": "PAY_AMT3",
+      "description": "Amount paid, 3 month(s) ago",
+      "mean_abs_shap": 0.053
+    }
+  ],
+  "fairness_flags": [
+    {
+      "attribute": "education",
+      "group": "high school",
+      "adverse_impact_ratio": 0.775
+    }
+  ],
+  "drift": {
+    "test_max_psi": 0.0028,
+    "under_30_max_psi": 0.1198,
+    "under_30_worst_feature": "LIMIT_BAL"
+  },
+  "model_version": "6887b28606e1"
+}

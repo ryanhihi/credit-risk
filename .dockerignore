@@ -1,0 +1,12 @@
+.git
+.github
+data
+mlruns
+mlflow.db
+tests
+examples
+artifacts/plots
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+.venv
